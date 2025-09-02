@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Salman Ali — Computer Science Student | Future Software Developer | Tech Enthusiast Exploring Programming & AI">
+  <title>Salman Ali — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#0f172a; /* dark navy */
+      --bg2:#0b1220;
+      --accent1:#7c5cff; /* purple */
+      --accent2:#00d4ff; /* cyan */
+      --accent3:#ff6b6b; /* coral */
+      --glass: rgba(255,255,255,0.06);
+      --card: rgba(255,255,255,0.02);
+      --text: #e6eef8;
+      --muted: #9fb0c8;
+      --radius: 14px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background: radial-gradient(1200px 400px at 10% 10%, rgba(124,92,255,0.12), transparent),
+                  radial-gradient(1000px 350px at 90% 90%, rgba(0,212,255,0.06), transparent),
+                  linear-gradient(180deg,var(--bg1),var(--bg2));
+      color:var(--text); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      -webkit-tap-highlight-color:transparent;
+    }
+
+    /* layout */
+    .container{max-width:1100px;margin:0 auto;padding:40px 24px}
+    .nav{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;background:transparent;position:sticky;top:12px;z-index:40}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff}
+    .navlinks{display:flex;gap:12px;align-items:center}
+    .navlinks a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:600}
+    .navlinks a:hover{color:var(--text);background:linear-gradient(90deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01))}
+
+    /* Hero */
+    .hero{min-height:82vh;display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:center;padding-top:40px}
+    .hero-left{max-width:680px}
+    h1{font-size:clamp(30px,6vw,52px);margin:0 0 10px;line-height:1.02}
+    .tagline{font-weight:600;color:var(--muted);margin-bottom:18px}
+    .lead{font-size:1.05rem;color:var(--text);margin-bottom:22px}
+    .cta{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#fff;padding:12px 18px;border-radius:12px;border:none;text-decoration:none;font-weight:700;box-shadow:0 8px 30px rgba(124,92,255,0.12);transition:transform .25s ease, box-shadow .25s ease}
+    .btn:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(124,92,255,0.18)}
+    .btn.alt{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--text)}
+
+    /* hero right card */
+    .card-hero{background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.02));padding:20px;border-radius:16px;backdrop-filter: blur(6px);box-shadow:0 10px 30px rgba(2,6,23,0.6)}
+    .profile-pic{width:100%;height:320px;border-radius:12px;object-fit:cover;display:block}
+    .small-meta{display:flex;gap:12px;margin-top:12px}
+    .meta{flex:1;padding:10px;background:var(--card);border-radius:10px;text-align:center}
+    .meta b{display:block;font-size:1.05rem}
+    .meta span{color:var(--muted);font-size:0.95rem}
+
+    /* sections */
+    section{padding:70px 0}
+    h2.section-title{font-size:1.6rem;margin:0 0 18px}
+    .lead-muted{color:var(--muted);margin-bottom:18px}
+
+    /* Skills */
+    .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .skill-card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:18px;border-radius:14px;transition:transform .35s ease, box-shadow .35s ease;cursor:default}
+    .skill-card:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(3,6,23,0.6)}
+    .skill-name{font-weight:700;margin-bottom:8px}
+    .skill-list{color:var(--muted);font-size:0.95rem}
+
+    /* Projects */
+    .projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .project{position:relative;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));min-height:160px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .35s ease, box-shadow .35s ease}
+    .project:hover{transform:translateY(-10px);box-shadow:0 30px 60px rgba(2,6,23,0.6)}
+    .project .title{font-weight:700}
+    .project .desc{color:var(--muted);margin-top:8px}
+    .project .tags{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+    .tag{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.03);font-weight:600;color:var(--muted);font-size:12px}
+
+    /* Certificates */
+    .cert-grid{display:grid;grid-template-columns:1fr;gap:16px}
+    .cert-thumb{cursor:pointer;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.04)}
+    .cert-thumb img{display:block;width:100%;height:auto}
+
+    /* contact */
+    .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .contact-card{padding:18px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));text-align:center}
+
+    footer{padding:32px 0;color:var(--muted);text-align:center}
+
+    /* Lightbox */
+    .lightbox{position:fixed;inset:0;background:rgba(2,6,23,0.8);display:flex;align-items:center;justify-content:center;padding:24px;z-index:999;opacity:0;pointer-events:none;transition:opacity .25s ease}
+    .lightbox.visible{opacity:1;pointer-events:auto}
+    .lightbox img{max-width:100%;max-height:90vh;border-radius:10px;box-shadow:0 30px 80px rgba(2,6,23,0.7)}
+    .lightbox .close{position:absolute;top:24px;right:24px;background:rgba(0,0,0,0.4);border-radius:10px;padding:8px 12px;border:none;color:#fff;font-weight:700}
+
+    /* animations for reveal */
+    .reveal{opacity:0;transform:translateY(20px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+    .reveal.visible{opacity:1;transform:none}
+
+    /* responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;gap:18px}
+      .projects-grid{grid-template-columns:1fr}
+      .skills-grid{grid-template-columns:repeat(2,1fr)}
+      .contact-grid{grid-template-columns:1fr}
+      .container{padding:24px}
+    }
+    @media (max-width:560px){
+      .navlinks{display:none}
+      .hero{padding-top:18px}
+      .profile-pic{height:220px}
+      .skills-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container nav">
+    <div class="brand">
+      <div class="logo">SA</div>
+      <div>
+        <div style="font-weight:700">Salman Ali</div>
+        <div style="font-size:12px;color:var(--muted)">BSCS • Superior University • 5th Sem</div>
+      </div>
+    </div>
+    <nav class="navlinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-left reveal" data-reveal>
+        <h1>Salman Ali</h1>
+        <div class="tagline">Computer Science Student • Future Software Developer</div>
+        <p class="lead">I build projects with C++, Python, and Web technologies. I love exploring AI tools and practical automation that solves real problems.</p>
+        <div class="cta">
+          <a class="btn" href="#projects">View Projects</a>
+          <a class="btn alt" href="Salman-Ali-CV.pdf" download>Download CV</a>
+          <a class="btn" href="https://www.linkedin.com/in/salman-ali-522945301" target="_blank">LinkedIn</a>
+        </div>
+      </div>
+
+      <aside class="card-hero reveal" data-reveal>
+        <!-- change profile.jpg to your photo -->
+        <img src="profile.jpg" alt="Salman Ali" class="profile-pic" onerror="this.style.opacity=0.6;">
+        <div class="small-meta">
+          <div class="meta"><b>BSCS</b><span>5th Semester</span></div>
+          <div class="meta"><b>Projects</b><span>6+</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="about" class="reveal" data-reveal>
+      <h2 class="section-title">About</h2>
+      <p class="lead-muted">I am a computer science student passionate about technology and problem-solving. I enjoy coding, exploring AI tools, and building creative projects. I’m currently focused on improving my software development skills and turning ideas into working products.</p>
+    </section>
+
+    <section id="skills" class="reveal" data-reveal>
+      <h2 class="section-title">Skills</h2>
+      <p class="lead-muted">Technical, SEO and soft skills I use often.</p>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-name">Programming</div>
+          <div class="skill-list">Python • C++ • OOP • JavaScript</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-name">Web</div>
+          <div class="skill-list">HTML • CSS • Responsive Design • WordPress</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-name">SEO & Outreach</div>
+          <div class="skill-list">Search Engine Optimization • Off-Page SEO • Backlinks</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="reveal" data-reveal>
+      <h2 class="section-title">Selected Projects</h2>
+      <p class="lead-muted">A few projects that highlight my work.</p>
+      <div class="projects-grid">
+        <div class="project">
+          <div>
+            <div class="title">Library Management System</div>
+            <div class="desc">C++ console application demonstrating OOP, file I/O and modular design.</div>
+            <div class="tags"><span class="tag">C++</span><span class="tag">OOP</span><span class="tag">File I/O</span></div>
+          </div>
+          <div style="margin-top:12px"><a class="btn alt" href="#">View Code</a></div>
+        </div>
+
+        <div class="project">
+          <div>
+            <div class="title">Personal Expense Tracker</div>
+            <div class="desc">Python CLI app that records and categorizes expenses; exports CSV/JSON reports.</div>
+            <div class="tags"><span class="tag">Python</span><span class="tag">CSV</span></div>
+          </div>
+          <div style="margin-top:12px"><a class="btn alt" href="#">Download</a></div>
+        </div>
+
+        <div class="project">
+          <div>
+            <div class="title">Student Management System</div>
+            <div class="desc">Manage student records, grades and attendance. Built with modular code for reusability.</div>
+            <div class="tags"><span class="tag">C++</span><span class="tag">Python</span></div>
+          </div>
+          <div style="margin-top:12px"><a class="btn alt" href="#">View</a></div>
+        </div>
+
+        <div class="project">
+          <div>
+            <div class="title">Personal Portfolio (This Site)</div>
+            <div class="desc">Built with semantic HTML, modern CSS and accessible patterns. Responsive & animated.</div>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span></div>
+          </div>
+          <div style="margin-top:12px"><a class="btn alt" href="#">Live</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="reveal" data-reveal>
+      <h2 class="section-title">Education</h2>
+      <div style="display:grid;gap:12px">
+        <div class="skill-card"><b>BSCS (Computer Science)</b> — Superior University, Lahore — 5th Semester</div>
+        <div class="skill-card"><b>Currently</b> — Focused on projects, learning AI tools and web development.</div>
+      </div>
+    </section>
+
+    <section id="certificates" class="reveal" data-reveal>
+      <h2 class="section-title">Certificates</h2>
+      <p class="lead-muted">Click the certificate to view full size.</p>
+      <div class="cert-grid">
+        <div class="cert-thumb" role="button" tabindex="0" aria-pressed="false" id="certOpen">
+          <!-- replace certificate.jpg with your file (PNG/JPG) -->
+          <img src="""C:\Users\HP\Downloads\award_page-0001.jpg"" alt="Certificate of Achievement (OOP)" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="reveal" data-reveal>
+      <h2 class="section-title">Contact</h2>
+      <p class="lead-muted">Get in touch — I’m open to internships and collaborative projects.</p>
+      <div class="contact-grid">
+        <div class="contact-card">📧<br><a href="mailto:salmanalifs9675@gmail.com" style="color:var(--text);text-decoration:none">salmanalifs9675@gmail.com</a></div>
+        <div class="contact-card">💼<br><a href="https://www.linkedin.com/in/salman-ali-522945301" target="_blank" style="color:var(--text);text-decoration:none">LinkedIn</a></div>
+        <div class="contact-card">💻<br><a href="https://github.com/Salmanali9675" target="_blank" style="color:var(--text);text-decoration:none">GitHub</a></div>
+      </div>
+    </section>
+
+    <footer>
+      <div style="max-width:900px;margin:0 auto;padding:18px;text-align:center;color:var(--muted)">
+        © 2025 Salman Ali • Built with ❤️ • Superior University
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- lightbox -->
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button class="close" id="lbClose">✕</button>
+    <img id="lightboxImg" src="" alt="Certificate large view">
+  </div>
+
+  <script>
+    // Smooth scroll for nav links
+    document.querySelectorAll('.navlinks a').forEach(a=>{
+      a.addEventListener('click',e=>{
+        e.preventDefault();
+        document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth',block:'start'});
+      });
+    });
+
+    // Reveal on scroll
+    const revealEls = document.querySelectorAll('[data-reveal]');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(en=>{
+        if(en.isIntersecting){ en.target.classList.add('visible'); io.unobserve(en.target); }
+      });
+    },{threshold:0.15});
+    revealEls.forEach(el=>io.observe(el));
+
+    // Lightbox for certificate
+    const certThumb = document.getElementById('certOpen');
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightboxImg');
+    const lbClose = document.getElementById('lbClose');
+
+    certThumb.addEventListener('click',openCert);
+    certThumb.addEventListener('keydown',e=>{ if(e.key==='Enter' || e.key===' ') openCert(); });
+
+    function openCert(){
+      lbImg.src = 'certificate.jpg'; // replace with your filename if different
+      lightbox.classList.add('visible');
+      lightbox.setAttribute('aria-hidden','false');
+    }
+    function closeCert(){
+      lightbox.classList.remove('visible');
+      lightbox.setAttribute('aria-hidden','true');
+      lbImg.src='';
+    }
+    lbClose.addEventListener('click',closeCert);
+    lightbox.addEventListener('click',e=>{ if(e.target===lightbox) closeCert(); });
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeCert(); });
+
+    // small accessibility: focus trap not implemented (keep simple)
+  </script>
+</body>
+</html>
